@@ -60,6 +60,7 @@ Route::group(['middleware' => ['jwt.verify']], function() {
         Route::post('/data/update', 'userUpdate');
         Route::post('/logout', 'logoutUser');
         Route::delete('/delete', 'deleteUser');
+        Route::post('/password/change','changePassword');
     });
 
 });

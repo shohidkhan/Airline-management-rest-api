@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
@@ -40,7 +41,11 @@ class UserController extends Controller {
 
         $validator = Validator::make($request->all(), [
             'avatar'  => 'nullable|image|mimes:jpeg,png,jpg,svg|max:5120',
-            'name'    => 'required|string|max:255',
+            'first_name'  => 'nullable|string',
+            'last_name'  => 'nullable|string',
+            'phone'  => 'nullable|numeric',
+            'business_name'=>'nullable|string',
+            'business_address'=>'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -71,7 +76,11 @@ class UserController extends Controller {
                 $imageName = $user->avatar;
             }
 
-            $user->name    = $request->name;
+            $user->first_name    = $request->first_name ?? $user->first_name;
+            $user->last_name    = $request->last_name ?? $user->last_name;
+            $user->business_name    = $request->business_name ?? $user->business_name;
+            $user->business_address    = $request->business_address ?? $user->business_address;
+            $user->phone    = $request->phone ?? $user->phone;
             $user->avatar  = $imageName;
 
             $user->save();
@@ -131,4 +140,36 @@ class UserController extends Controller {
             return $this->error([], $e->getMessage(), 500);
         }
     }
+
+
+
+    public function changePassword(Request $request){
+        try{
+
+            $validator = Validator::make($request->all(), [
+                'old_password' => 'required|min:8',
+                'password' => 'required|min:8|confirmed',
+            ]);
+
+            if($validator->fails()){
+                return $this->error([], $validator->errors()->first(), 422);
+            }
+            $user_id = auth()->user()->id;
+            $user = User::findOrFail($user_id);
+            if(!$user){
+                return $this->error($user,'User Not Found',422);
+            }
+            if (!Hash::check($request->old_password, $user->password)) {
+                return $this->error([], 'Old password is incorrect', 422);
+            }
+            $user->password = Hash::make($request->password);
+
+            $user->save();
+            return $this->success([], 'Password updated successfully', '200');
+
+        }catch(\Exception $e){
+
+            return $this->error([], $e->getMessage(), 500);
+        }
+     }
 }
