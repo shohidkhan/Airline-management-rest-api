@@ -50,7 +50,8 @@ class RegisterController extends Controller {
     public function userRegister(Request $request) {
 
         $validator = Validator::make($request->all(), [
-            'name'           => 'required|string|max:255',
+            'first_name'           => 'required|string|max:255',
+            'last_name'           => 'required|string|max:255',
             'email'          => 'required|email|unique:users,email',
             'password'       => [
                 'required',
@@ -61,17 +62,17 @@ class RegisterController extends Controller {
             'agree_to_terms' => 'required|boolean',
         ], [
             'password.min' => 'The password must be at least 8 characters long.',
-            'gender.in'    => 'The selected gender is invalid.',
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), $validator->errors()->first(), 422);
         }
 
         try {
             // Find the user by ID
             $user                 = new User();
-            $user->name           = $request->input('name');
+            $user->first_name           = $request->input('first_name');
+            $user->last_name           = $request->input('last_name');
             $user->email          = $request->input('email');
             $user->password       = Hash::make($request->input('password')); // Hash the password
             $user->agree_to_terms = $request->input('agree_to_terms');

@@ -17,9 +17,9 @@ class UsersTableSeeder extends Seeder
     {
         DB::table('users')->insert([
             [
-                'name' => 'Admin',
+                'first_name' => 'Admin',
+                'last_name' => 'Admin',
                 'email' => 'admin@admin.com',
-                'is_premium' => 0,
                 'email_verified_at' => now(),
                 'password' => Hash::make('12345678'),
                 'role' => 'admin',
@@ -27,35 +27,16 @@ class UsersTableSeeder extends Seeder
                 'created_at' => now(),
             ],
             [
-                'name' => 'User',
+                'first_name' => 'user',
+                'last_name' => 'user',
                 'email' => 'user@user.com',
-                'is_premium' => 0,
                 'email_verified_at' => now(),
                 'password' => Hash::make('12345678'),
                 'role' => 'user',
                 'remember_token' => Str::random(10),
                 'created_at' => now(),
             ],
-            [
-                'name' => 'Premium',
-                'email' => 'premium@premium.com',
-                'is_premium' => 1,
-                'email_verified_at' => now(),
-                'password' => Hash::make('12345678'),
-                'role' => 'user',
-                'remember_token' => Str::random(10),
-                'created_at' => now(),
-            ],
-            [
-                'name' => 'RKB',
-                'email' => 'reshikash300@gmail.com',
-                'is_premium' => 1,
-                'email_verified_at' => now(),
-                'password' => Hash::make('12345678'),
-                'role' => 'superadmin',
-                'remember_token' => Str::random(10),
-                'created_at' => now(),
-            ],
+
         ]);
     }
 }
