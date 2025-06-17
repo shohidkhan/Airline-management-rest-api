@@ -13,8 +13,6 @@ return new class extends Migration
     {
         Schema::create('flights', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('signature_id');
-            $table->foreign('signature_id')->references('id')->on('signatures')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('flight_no')->nullable();
             $table->string('flight_date')->nullable();
             $table->string('departure')->nullable();

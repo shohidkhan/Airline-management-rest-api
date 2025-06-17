@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\Flight\FlightController;
 use App\Http\Controllers\Api\Signature\SignatureController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SocialAuthController;
@@ -69,6 +70,10 @@ Route::group(['middleware' => ['jwt.verify']], function() {
     Route::controller(SignatureController::class)->group(function(){
         Route::post('/signature','store');
         Route::get('/signature','index');
+    });
+
+    Route::controller(FlightController::class)->group(function(){
+        Route::post('/flight','store');
     });
 
     Route::controller(PeopleController::class)->group(function(){

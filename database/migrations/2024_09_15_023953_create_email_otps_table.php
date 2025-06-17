@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('email_otps', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id')->unique();
-            $table->string('verification_code', 4);
+            $table->string('verification_code', 6);
             $table->timestamp('expires_at');
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
