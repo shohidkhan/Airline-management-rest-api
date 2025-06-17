@@ -27,7 +27,7 @@ class LoginController extends Controller {
      */
 
     private function sendOtp($user) {
-        $code = rand(1000, 9999);
+        $code = rand(100000, 999999);
 
         // Store verification code in the database
         $verification = EmailOtp::updateOrCreate(
@@ -49,7 +49,7 @@ class LoginController extends Controller {
      */
 
      private function verifyOTP($user) {
-        $code = rand(1000, 9999);
+       $code = rand(100000, 999999);
 
         // Store verification code in the database
         $verification = EmailOtp::updateOrCreate(

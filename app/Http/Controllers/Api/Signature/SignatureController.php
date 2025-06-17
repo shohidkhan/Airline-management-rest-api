@@ -12,6 +12,18 @@ class SignatureController extends Controller
 {
     use ApiResponse;
 
+
+
+    public function index(){
+        $signature=Signature::latest()->first();
+
+        if(!$signature){
+            return $this->error([],'Signature not found.',422);
+        }
+
+        return $this->success($signature,'Signature',200);
+    }
+
     public function store(Request $request){
         $validator=Validator::make($request->all(),[
             'signature'=>'required|image|mimes:png,jpg,gif',

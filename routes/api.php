@@ -68,6 +68,7 @@ Route::group(['middleware' => ['jwt.verify']], function() {
 
     Route::controller(SignatureController::class)->group(function(){
         Route::post('/signature','store');
+        Route::get('/signature','index');
     });
 
     Route::controller(PeopleController::class)->group(function(){
