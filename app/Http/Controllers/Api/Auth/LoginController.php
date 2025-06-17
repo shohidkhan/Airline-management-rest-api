@@ -177,7 +177,7 @@ class LoginController extends Controller {
         // Validate the request
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
-            'otp'   => 'required|numeric|digits:4',
+            'otp'   => 'required|numeric|digits:6',
         ]);
 
         if ($validator->fails()) {
