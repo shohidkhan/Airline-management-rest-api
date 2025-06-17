@@ -13,13 +13,11 @@ return new class extends Migration
     {
         Schema::create('flight_people', function (Blueprint $table) {
             $table->id();
-              $table->id();
             $table->unsignedBigInteger('flight_id');
             $table->foreign('flight_id')->references('id')->on('flights')->cascadeOnDelete()->cascadeOnUpdate();
 
             $table->unsignedBigInteger('people_id');
             $table->foreign('people_id')->references('id')->on('people')->cascadeOnDelete()->cascadeOnUpdate();
-            $table->timestamps();
             $table->timestamps();
         });
     }
