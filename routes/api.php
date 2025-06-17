@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\Signature\SignatureController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\People\PeopleController;
 use App\Http\Controllers\Api\UserController;
 
 /*
@@ -61,6 +63,16 @@ Route::group(['middleware' => ['jwt.verify']], function() {
         Route::post('/logout', 'logoutUser');
         Route::delete('/delete', 'deleteUser');
         Route::post('/password/change','changePassword');
+    });
+
+
+    Route::controller(SignatureController::class)->group(function(){
+        Route::post('/signature','store');
+    });
+
+    Route::controller(PeopleController::class)->group(function(){
+        Route::post('/people','store');
+        Route::get('/crews','getCrews');
     });
 
 });
