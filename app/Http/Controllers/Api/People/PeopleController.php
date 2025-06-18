@@ -13,6 +13,20 @@ class PeopleController extends Controller
 {
     use ApiResponse;
 
+
+    public function index(Request $request){
+       $data = People::query()
+            ->when($request->type, function ($query) use ($request) {
+                $query->where('type', $request->type);
+            })
+            ->latest()
+            ->get();
+
+        return $data;
+
+
+    }
+
     public function store(Request $request){
         $validator=Validator::make($request->all(),[
             'name'=>'required|string',

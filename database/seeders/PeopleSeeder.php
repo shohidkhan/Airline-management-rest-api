@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\People;
+use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -20,6 +21,7 @@ class PeopleSeeder extends Seeder
                 'dob'=>'1999-04-13',
                 'nationality'=>'Bangladesh',
                 'type'=>'passenger',
+                'created_at'=>Carbon::now()
             ],
             [
                 'name'=>'Mohin Uddin',
@@ -27,6 +29,7 @@ class PeopleSeeder extends Seeder
                 'dob'=>'1999-04-13',
                 'nationality'=>'Bangladesh',
                 'type'=>'passenger',
+                'created_at'=>Carbon::now()
             ],
             [
                 'name'=>'Rafi farhan',
@@ -34,6 +37,7 @@ class PeopleSeeder extends Seeder
                 'dob'=>'1999-04-13',
                 'nationality'=>'Bangladesh',
                 'type'=>'crew',
+                'created_at'=>Carbon::now()
             ],
             [
                 'name'=>'Fariya Khanom',
@@ -41,6 +45,7 @@ class PeopleSeeder extends Seeder
                 'dob'=>'1999-04-13',
                 'nationality'=>'Bangladesh',
                 'type'=>'crew',
+                'created_at'=>Carbon::now()
             ]
         ]);
     }

@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('general_declarations', function (Blueprint $table) {
             $table->id();
+              $table->unsignedBigInteger('flight_id');
+            $table->foreign('flight_id')->references('id')->on('flights')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('pdf_file')->nullable();
-            $table->string('flight_number')->nullable();
             $table->date('generate_date')->nullable();
             $table->timestamps();
         });

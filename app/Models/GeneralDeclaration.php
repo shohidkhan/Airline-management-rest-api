@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class GeneralDeclaration extends Model
 {
-    //
+    protected $guarded=[];
 }

@@ -4,7 +4,11 @@ namespace App\Http\Controllers\Api\Flight;
 
 use App\Http\Controllers\Controller;
 use App\Models\Flight;
+use App\Models\FlightPeople;
+use App\Models\GeneralDeclaration;
+use App\Models\People;
 use App\Traits\ApiResponse;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +28,8 @@ class FlightController extends Controller
             'eapis'=>'required',
             'owner'=>'required',
             'icao'=>'required',
+            'passenger'=>'required|array',
+            'pdf_file'=>'file|required|mimes:pdf'
         ]);
 
         if($validator->fails()){
@@ -33,9 +39,74 @@ class FlightController extends Controller
         DB::beginTransaction();
         try{
 
-            Flight::create([
-                
+            $date=Carbon::parse($request->flight_date)->format('Y-m-d');
+
+
+            // return $request->all();
+
+            $flight=Flight::create([
+                'flight_no'=>$request->flight_no,
+                'flight_date'=>$date,
+                'departure'=>$request->departure,
+                'arrival'=>$request->arrival,
+                'registration_number'=>$request->registration_number,
+                'eapis'=>$request->eapis,
+                'icao'=>$request->icao,
+                'owner'=>$request->owner,
+                'owner'=>$request->owner,
+
             ]);
+
+            foreach($request->passenger as $data){
+
+
+                $validator=Validator::make($data,[
+                    'dob'=>'required|date',
+                    'name'=>'required|string',
+                    'nationality'=>'required|string',
+                    'passport_number'=>'required|unique:people,passport_number',
+                ]);
+
+                if($validator->fails()){
+                    return $this->error([],$validator->errors(),422);
+                }
+                $dobFormat = Carbon::parse($data['dob'])->format('Y-m-d');
+
+
+                $people = People::create([
+                    'name' => $data['name'],
+                    'passport_number' => $data['passport_number'],
+                    'nationality' => $data['nationality'],
+                    'dob' => $dobFormat,
+                    'type' => 'passenger',
+                ]);
+
+                FlightPeople::create([
+                    'people_id' => $people->id,
+                    'flight_id' => $flight->id,
+                ]);
+            }
+
+
+
+            if ($request->hasFile('pdf_file')) {
+                $pdfFile     = $request->file('pdf_file');
+                $pdfFileName = uploadImage($pdfFile, 'general_declaration');
+            }
+
+
+            $generateDate=Carbon::now()->format('Y-m-d');
+
+            $GEN_DEC=GeneralDeclaration::create([
+                'flight_id'=>$flight->id,
+                'pdf_file'=>$pdfFileName,
+                'generate_date'=>$generateDate,
+            ]);
+
+
+            DB::commit();
+            return $this->success($flight,'General Declaration pdf created successfully.',200);
+
 
         }catch(Exception $e){
             DB::rollBack();
