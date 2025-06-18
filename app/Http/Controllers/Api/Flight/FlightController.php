@@ -29,7 +29,8 @@ class FlightController extends Controller
             'owner'=>'required',
             'icao'=>'required',
             'passenger'=>'required|array',
-            'pdf_file'=>'file|required|mimes:pdf'
+            'pdf_file'=>'file|required|mimes:pdf',
+            'type'=>"required"
         ]);
 
         if($validator->fails()){
@@ -54,6 +55,7 @@ class FlightController extends Controller
                 'icao'=>$request->icao,
                 'owner'=>$request->owner,
                 'owner'=>$request->owner,
+                'type'=>$request->type,
 
             ]);
 

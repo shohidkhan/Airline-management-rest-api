@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('eapis')->nullable();
             $table->string('owner')->nullable();
             $table->string('icao')->nullable();
+            $table->string('type')->nullable();
             $table->timestamps();
         });
     }
