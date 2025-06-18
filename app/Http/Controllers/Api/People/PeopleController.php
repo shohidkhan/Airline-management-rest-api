@@ -71,4 +71,16 @@ class PeopleController extends Controller
 
         return $this->success($crews,'All Crews',200);
     }
+
+    public function destroy($id){
+        $data=People::findOrFail($id);
+
+        if(!$data){
+            return $this->error([],'Crew or passenger not found.',422);
+        }
+
+        $data->delete();
+
+        return $this->success([],'Deleted success.',200);
+    }
 }

@@ -82,6 +82,7 @@ Route::group(['middleware' => ['jwt.verify']], function() {
         Route::post('/people','store');
         Route::get('/crews','getCrews');
         Route::get('/people','index');
+        Route::post('/people_delete/{id}','destroy');
     });
 
     Route::controller(DashboardController::class)->group(function(){
