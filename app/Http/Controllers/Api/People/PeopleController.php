@@ -22,7 +22,12 @@ class PeopleController extends Controller
             ->latest()
             ->get();
 
-        return $data;
+
+        if($data->isEmpty()){
+            return $this->error([],'Data Not Found',422);
+        }
+
+        return $this->success($data,"Data Found",200);
 
 
     }
