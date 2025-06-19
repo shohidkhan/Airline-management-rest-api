@@ -105,6 +105,8 @@ class FlightController extends Controller
                 'generate_date'=>$generateDate,
             ]);
 
+            $flight->load(['flightPeople','GeneralDeclarations']);
+
 
             DB::commit();
             return $this->success($flight,'General Declaration pdf created successfully.',200);
