@@ -15,6 +15,8 @@ class DashboardController extends Controller
 
     public function index(){
         $flights=Flight::query()->get();
+
+        return $flights;
         $upComingFlights=$flights->where('flight_date','>',Carbon::now()->format('Y-m-d'));
 
         $upComingFlightCount=$upComingFlights->count();
