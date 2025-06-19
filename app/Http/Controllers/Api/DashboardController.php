@@ -14,9 +14,9 @@ class DashboardController extends Controller
     use ApiResponse;
 
     public function index(){
-        $flights=Flight::query()->get();
+        $flights=Flight::with('flightPeople','flightPeople.people','GeneralDeclarations')->get();
 
-        return $flights;
+        // return $flights;
         $upComingFlights=$flights->where('flight_date','>',Carbon::now()->format('Y-m-d'));
 
         $upComingFlightCount=$upComingFlights->count();
@@ -30,9 +30,13 @@ class DashboardController extends Controller
 
         $recentGenDec = GeneralDeclaration::with('flight')->latest()->get();
 
-        // if($todayFlights->isEmpty()){
-        //     return $this->error([],'Today not  available.',422);
-        // }
-        return $recentGenDec;
+        $data=[
+            'upComingFlights'=>$upComingFlights,
+            'upComingFlightCount'=>$upComingFlightCount,
+            'todayFlights'=>$todayFlights,
+            'todayFlightCount'=>$todayFlightCount,
+            'recentGenDec'=>$recentGenDec
+        ];
+        return $this->success($data,'Dashboard overview.',200);
     }
 }
