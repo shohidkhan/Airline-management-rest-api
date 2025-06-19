@@ -14,29 +14,29 @@ class DashboardController extends Controller
     use ApiResponse;
 
     public function index(){
-        $flights=Flight::with('flightPeople','flightPeople.people','GeneralDeclarations')->get();
+        $today = Carbon::today();
 
-        // return $flights;
-        $upComingFlights=$flights->where('flight_date','>',Carbon::now()->format('Y-m-d'));
+        $upComingFlights = Flight::with('flightPeople', 'flightPeople.people', 'GeneralDeclarations')
+            ->where('flight_date', '>', $today)
+            ->get();
+        $upComingFlightCount = $upComingFlights->count();
 
-        $upComingFlightCount=$upComingFlights->count();
-        // if($upComingFlights->isEmpty()){
-        //     return $this->error([],'No Upcoming available.',422);
-        // }
+        $todayFlights = Flight::with('flightPeople', 'flightPeople.people', 'GeneralDeclarations')
+            ->whereDate('flight_date', $today)
+            ->get();
+        $todayFlightCount = $todayFlights->count();
 
-        $todayFlights=$flights->where('flight_date','=',Carbon::now()->format('Y-m-d'));
-        $todayFlightCount=$todayFlights->count();
+        $recentGenDec = GeneralDeclaration::with('flight')->latest()->take(5)->get(); // optional limit
 
-
-        $recentGenDec = GeneralDeclaration::with('flight')->latest()->get();
-
-        $data=[
-            'upComingFlights'=>$upComingFlights,
-            'upComingFlightCount'=>$upComingFlightCount,
-            'todayFlights'=>$todayFlights,
-            'todayFlightCount'=>$todayFlightCount,
-            'recentGenDec'=>$recentGenDec
+        $data = [
+            'upComingFlights' => $upComingFlights,
+            'upComingFlightCount' => $upComingFlightCount,
+            'todayFlights' => $todayFlights,
+            'todayFlightCount' => $todayFlightCount,
+            'recentGenDec' => $recentGenDec,
         ];
-        return $this->success($data,'Dashboard overview.',200);
+
+        return $this->success($data, 'Dashboard overview.', 200);
     }
+
 }
