@@ -26,17 +26,24 @@ class DashboardController extends Controller
             ->get();
         $todayFlightCount = $todayFlights->count();
 
-        $recentGenDec = GeneralDeclaration::with('flight')->latest()->take(5)->get(); // optional limit
+        $completedFlights = Flight::with('flightPeople', 'flightPeople.people', 'GeneralDeclarations')
+            ->where('flight_date', '<', $today)
+            ->get();
+        $completedFlightCount = $completedFlights->count();
+
+        $recentGenDec = GeneralDeclaration::with('flight')->latest()->take(5)->get();
 
         $data = [
             'upComingFlights' => $upComingFlights,
             'upComingFlightCount' => $upComingFlightCount,
             'todayFlights' => $todayFlights,
             'todayFlightCount' => $todayFlightCount,
+            'completedFlightCount' => $completedFlightCount,
             'recentGenDec' => $recentGenDec,
         ];
 
         return $this->success($data, 'Dashboard overview.', 200);
     }
+
 
 }
