@@ -90,10 +90,10 @@ class FlightController extends Controller
 
 
 
-            if ($request->hasFile('pdf_file')) {
-                $pdfFile     = $request->file('pdf_file');
-                $pdfFileName = uploadImage($pdfFile, 'general_declaration');
-            }
+            // if ($request->hasFile('pdf_file')) {
+            //     $pdfFile     = $request->file('pdf_file');
+            //     $pdfFileName = uploadImage($pdfFile, 'general_declaration');
+            // }
 
 
             $generateDate=Carbon::now()->format('Y-m-d');
