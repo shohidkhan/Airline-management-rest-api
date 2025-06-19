@@ -98,13 +98,13 @@ class FlightController extends Controller
 
             $generateDate=Carbon::now()->format('Y-m-d');
 
-            $GEN_DEC=GeneralDeclaration::create([
-                'flight_id'=>$flight->id,
-                'pdf_file'=>$pdfFileName,
-                'generate_date'=>$generateDate,
-            ]);
+            // $GEN_DEC=GeneralDeclaration::create([
+            //     'flight_id'=>$flight->id,
+            //     'pdf_file'=>$pdfFileName,
+            //     'generate_date'=>$generateDate,
+            // ]);
 
-            $flight->load(['flightPeople','flightPeople.people','GeneralDeclarations']);
+            $flight->load(['flightPeople','flightPeople.people']);
 
 
             DB::commit();
