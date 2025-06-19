@@ -29,7 +29,7 @@ class FlightController extends Controller
             'owner'=>'required',
             'icao'=>'required',
             'passenger'=>'required|array',
-            'pdf_file'=>'file|required|mimes:pdf',
+            'pdf_file'=>'file|nullable|mimes:pdf',
             'type'=>"required"
         ]);
 
