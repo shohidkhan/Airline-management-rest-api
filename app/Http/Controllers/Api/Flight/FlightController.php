@@ -54,7 +54,6 @@ class FlightController extends Controller
                 'eapis'=>$request->eapis,
                 'icao'=>$request->icao,
                 'owner'=>$request->owner,
-                'owner'=>$request->owner,
                 'type'=>$request->type,
 
             ]);
@@ -105,7 +104,7 @@ class FlightController extends Controller
                 'generate_date'=>$generateDate,
             ]);
 
-            $flight->load(['flightPeople','GeneralDeclarations']);
+            $flight->load(['flightPeople','flightPeople.people','GeneralDeclarations']);
 
 
             DB::commit();
