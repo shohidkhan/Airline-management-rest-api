@@ -57,7 +57,7 @@ class GoogleCalendarService{
         }
     }
 
-    public function createEvent($eventData) {
+    public function createEvent($flight_date) {
         // Logic to create a new event in Google Calendar
 
         $client = $this->client();
@@ -65,8 +65,8 @@ class GoogleCalendarService{
 
         $service = new Google_Service_Calendar($client);
         $event = new Google_Service_Calendar_Event([
-             'start' => ['date' => $eventData['flight_date']],
-            'end' => ['date' => $eventData['flight_date']],
+             'start' => ['date' => $flight_date],
+            'end' => ['date' => $flight_date],
         ]);
 
         $service->events->insert('primary', $event);

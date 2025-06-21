@@ -20,6 +20,9 @@ class FlightController extends Controller
     use ApiResponse;
 
     public function store(Request $request,GoogleCalendarService $calendarService){
+
+
+
         $validator=Validator::make($request->all(),[
             'flight_no'=>'required',
             'flight_date'=>'required|date',
