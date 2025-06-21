@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class GoogleCalenderController extends Controller
 {
-     public function redirectToGoogle()
+    public function redirectToGoogle()
     {
         $client = new Google_Client();
         $client->setClientId(config('services.google.client_id'));
@@ -23,8 +23,7 @@ class GoogleCalenderController extends Controller
         return redirect($authUrl);
     }
 
-
-     public function handleGoogleCallback(Request $request)
+    public function handleGoogleCallback(Request $request)
     {
         $client = new Google_Client();
         $client->setClientId(config('services.google.client_id'));
