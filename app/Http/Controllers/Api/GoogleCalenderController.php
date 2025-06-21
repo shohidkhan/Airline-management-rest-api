@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\GoogleToken;
+use App\Traits\ApiResponse;
 use Google\Client as Google_Client;
 use Illuminate\Http\Request;
 
 class GoogleCalenderController extends Controller
 {
+    use ApiResponse;
     public function redirectToGoogle()
     {
         $client = new Google_Client();
@@ -20,7 +22,9 @@ class GoogleCalenderController extends Controller
         $client->setPrompt('consent');
 
         $authUrl = $client->createAuthUrl();
-        return redirect($authUrl);
+
+        return $this->success(['auth_url' => $authUrl], 'Redirect to Google Calendar for authentication', 200);
+
     }
 
     public function handleGoogleCallback(Request $request)
