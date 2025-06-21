@@ -93,9 +93,11 @@ Route::group(['middleware' => ['jwt.verify']], function() {
 
     Route::post('/gen_dec_delete/{id}',[GeneralDeclarationController::class,'destroy']);
 
-    Route::controller(GoogleCalenderController::class)->group(function () {
+
+
+});
+
+Route::controller(GoogleCalenderController::class)->group(function () {
        Route::get('/google/redirect', 'redirectToGoogle');
         Route::get('/google/callback',  'handleGoogleCallback');
-    });
-
 });
