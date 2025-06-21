@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\GoogleToken;
-use Google_Client;
+use Google\Client as Google_Client;
 use Illuminate\Http\Request;
 
 class GoogleCalenderController extends Controller
