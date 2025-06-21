@@ -98,6 +98,6 @@ Route::group(['middleware' => ['jwt.verify']], function() {
 });
 
 Route::controller(GoogleCalenderController::class)->group(function () {
-       Route::get('/google/redirect', 'redirectToGoogle');
-        Route::get('/google/callback',  'handleGoogleCallback');
+    Route::get('/google/redirect', 'redirectToGoogle');
+    Route::get('/google/callback',  'handleGoogleCallback');
 });
