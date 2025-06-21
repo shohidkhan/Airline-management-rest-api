@@ -77,6 +77,7 @@ class UserController extends Controller {
             }
 
             $user->first_name    = $request->first_name ?? $user->first_name;
+            $user->email    = $request->email ?? $user->email;
             $user->last_name    = $request->last_name ?? $user->last_name;
             $user->business_name    = $request->business_name ?? $user->business_name;
             $user->business_address    = $request->business_address ?? $user->business_address;
