@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('departure')->nullable();
             $table->string('arrival')->nullable();
             $table->string('registration_number')->nullable();
+            $table->string('google_event_id')->nullable();
             $table->string('eapis')->nullable();
             $table->string('owner')->nullable();
             $table->string('icao')->nullable();

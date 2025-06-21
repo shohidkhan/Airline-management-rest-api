@@ -7,6 +7,7 @@ use App\Models\Flight;
 use App\Models\FlightPeople;
 use App\Models\GeneralDeclaration;
 use App\Models\People;
+use App\Services\GoogleCalendarService;
 use App\Traits\ApiResponse;
 use Carbon\Carbon;
 use Exception;
@@ -18,7 +19,7 @@ class FlightController extends Controller
 {
     use ApiResponse;
 
-    public function store(Request $request){
+    public function store(Request $request,GoogleCalendarService $calendarService){
         $validator=Validator::make($request->all(),[
             'flight_no'=>'required',
             'flight_date'=>'required|date',
@@ -105,6 +106,11 @@ class FlightController extends Controller
             // ]);
 
             $flight->load(['flightPeople','flightPeople.people']);
+
+
+            $event = $calendarService->createEvent($request->flight_date);
+
+            $flight->update(['google_event_id' => $event->getId()]);
 
 
             DB::commit();

@@ -4,11 +4,13 @@ use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\Flight\FlightController;
+use App\Http\Controllers\Api\GoolgleCalenderController;
 use App\Http\Controllers\Api\Signature\SignatureController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\GeneralDeclaration\GeneralDeclarationController;
+use App\Http\Controllers\Api\GoogleCalenderController;
 use App\Http\Controllers\Api\People\PeopleController;
 use App\Http\Controllers\Api\UserController;
 
@@ -90,5 +92,10 @@ Route::group(['middleware' => ['jwt.verify']], function() {
     });
 
     Route::post('/gen_dec_delete/{id}',[GeneralDeclarationController::class,'destroy']);
+
+    Route::controller(GoogleCalenderController::class)->group(function () {
+       Route::get('/google/redirect', 'redirectToGoogle');
+        Route::get('/google/callback',  'handleGoogleCallback');
+    });
 
 });
