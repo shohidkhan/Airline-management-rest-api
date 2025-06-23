@@ -113,11 +113,19 @@ class FlightController extends Controller
 
             $event = $calendarService->createEvent($request->flight_date);
 
-            $flight->update(['google_event_id' => $event->getId()]);
+
+
+            $flight->update(['google_event_id' => $event['event_id']]);
+            $data=[
+                'event_id' => $event['event_id'],
+                'flight'=>$flight,
+                'event_link' => $event['event_link'],
+            ];
+
 
 
             DB::commit();
-            return $this->success($flight,'General Declaration pdf created successfully.',200);
+            return $this->success($data,'General Declaration pdf created successfully.',200);
 
 
         }catch(Exception $e){

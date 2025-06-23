@@ -7,6 +7,7 @@ use Google\Client as Google_Client;
 use Google\Service\Calendar as Google_Service_Calendar;
 use Google\Service\Calendar\Event as Google_Service_Calendar_Event;
 use Google\Service\Calendar\Channel as Google_Service_Calendar_Channel;
+use Illuminate\Support\Facades\Log;
 
 class GoogleCalendarService{
     // This class will handle interactions with Google Calendar API
@@ -57,22 +58,40 @@ class GoogleCalendarService{
         }
     }
 
-    public function createEvent($flight_date) {
-        // Logic to create a new event in Google Calendar
+       public function createEvent(string $flightDate){
+            try {
+                $client = $this->client();
+                $this->refreshTokenIfNeeded($client);
 
-        $client = $this->client();
-        $this->refreshTokenIfNeeded($client);
+                $service = new Google_Service_Calendar($client);
 
-        $service = new Google_Service_Calendar($client);
-        $event = new Google_Service_Calendar_Event([
-             'start' => ['date' => $flight_date],
-            'end' => ['date' => $flight_date],
-        ]);
+                $event = new Google_Service_Calendar_Event([
+                    'summary' => 'Flight Scheduled',
+                    'start' => ['date' => $flightDate], // all day event
+                    'end' => ['date' => $flightDate],   // all day event
+                ]);
 
-        $service->events->insert('primary', $event);
-        return $event;
+                $createdEvent = $service->events->insert('primary', $event);
 
-    }
+                if ($createdEvent->getId()) {
+                    return [
+                        'event_id' => $createdEvent->getId(),
+                        'event_link' => $createdEvent->getHtmlLink()
+                    ];
+                } else {
+                    return [
+                        'event_id' => null,
+                        'event_link' => null
+                    ];
+                }
+            } catch (\Exception $e) {
+                Log::error('Google Calendar Event Creation Failed: ' . $e->getMessage());
+                return [
+                    'event_id' => null,
+                    'event_link' => null
+                ];
+            }
+        }
 
     // public function updateEvent($eventId, $eventData) {
     //     // Logic to update an existing event in Google Calendar

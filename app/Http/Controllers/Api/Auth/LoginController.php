@@ -89,8 +89,8 @@ class LoginController extends Controller {
 
                 $this->verifyOTP($userData);
 
-                $userData->setAttribute('token', null);
-
+                // $userData->setAttribute('token', null);
+                return $this->success($userData, 'We have sent you an email to verify your email.', 200);
             } else {
 
                 if (!$token = JWTAuth::attempt($credentials)) {
@@ -100,12 +100,12 @@ class LoginController extends Controller {
                 $userData = auth()->user();
 
                 $userData->setAttribute('token', $token);
+                return $this->success($userData, 'User authenticated successfully', 200);
             }
         } else {
             return $this->error([], 'Invalid credentials', 401);
         }
 
-        return $this->success($userData, 'User authenticated successfully', 200);
     }
 
     /**
